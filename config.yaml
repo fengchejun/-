@@ -1,0 +1,48 @@
+game:
+  total_players: 12
+  roles:
+    werewolf: 4
+    seer: 1
+    witch: 1
+    hunter: 1
+    guard: 1
+    villager: 4
+  rules:
+    witch_cannot_save_self: true
+    witch_can_use_antidote_first_night: true
+    guard_cannot_protect_consecutive: true
+    hunter_poisoned_cannot_shoot: true
+    sheriff_vote_weight: 1.5
+    sheriff_election_speech_order: "by_seat"     # 按号码从小到大
+    no_sheriff_speech_order: "from_smallest_alive" # 从最小号码存活玩家顺时针
+    dead_last_words:
+      first_night_death: true
+      daytime_eliminated: true
+      later_night_death: false
+
+llm:
+  api_key: "${DEEPSEEK_API_KEY}"
+  base_url: "https://api.deepseek.com/v1"
+  model: "deepseek-chat"
+  temperature:
+    speech: 0.8
+    night_action: 0.5
+    vote: 0.3
+    narration: 0.9
+  max_tokens: 1024
+  timeout: 60
+
+personalities:
+  pool:
+    - "激进好斗，喜欢主动出击，发言直接，不惧怕引起怀疑"
+    - "保守谨慎，总是寻求确定证据再行动，发言时倾向于保留意见"
+    - "逻辑分析，善于整理线索和推理，发言条理清晰，喜欢引用之前的发言"
+    - "幽默戏精，发言活泼有趣，喜欢制造气氛，但有时会故意模糊焦点"
+    - "沉默跟随，不主动出头，倾向于附和主流意见，投票时犹豫不决"
+    - "睿智长者，发言稳重有深度，善于观察细节，偶尔给出关键建议"
+    - "阴险狡诈，擅长伪装和欺骗，能编造合理的谎言，表情镇定"
+    - "直率坦诚，想到什么说什么，容易暴露自己的想法，不擅长隐藏"
+
+human_player:
+  seat_number: 0  # 0 表示随机分配座位
+  name: "你"

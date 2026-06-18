@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+.claude/
+测试*.txt
+*.log
